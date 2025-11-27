@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalStore - Premium Dropshipping Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>GlobalStore</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="cart.html" class="nav-link cart-icon">
+                    Cart <span id="cartCount">0</span>
+                </a>
+                <button class="login-btn" onclick="toggleAuth()">Admin Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Build Your Dropshipping Empire</h1>
+            <p>Complete e-commerce solution with automated order processing, real-time analytics, and global supplier integration.</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="location.href='products.html'">View Products</button>
+                <button class="btn-secondary" onclick="location.href='dashboard.html'">Admin Demo</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="dashboard-preview">
+                <!-- This will be a screenshot of your admin dashboard -->
+                <div class="preview-header">
+                    <span>Live Analytics Dashboard</span>
+                </div>
+                <div class="preview-stats">
+                    <div class="stat">
+                        <h4>$12,847</h4>
+                        <p>Monthly Revenue</p>
+                    </div>
+                    <div class="stat">
+                        <h4>284</h4>
+                        <p>Orders</p>
+                    </div>
+                    <div class="stat">
+                        <h4>89%</h4>
+                        <p>Success Rate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Enterprise Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Automated Order Processing</h3>
+                    <p>Seamless integration with suppliers and automatic order fulfillment</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Monitor sales, traffic, and conversion rates with live dashboards</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Global Suppliers</h3>
+                    <p>Access to 500+ verified suppliers worldwide with competitive pricing</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Payment Integration</h3>
+                    <p>Stripe, PayPal, and cryptocurrency payments ready</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="tech-stack-section">
+        <div class="container">
+            <h2>Built With Modern Technology</h2>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <span>React</span>
+                </div>
+                <div class="tech-item">
+                    <span>Node.js</span>
+                </div>
+                <div class="tech-item">
+                    <span>MongoDB</span>
+                </div>
+                <div class="tech-item">
+                    <span>Stripe API</span>
+                </div>
+                <div class="tech-item">
+                    <span>Redis</span>
+                </div>
+                <div class="tech-item">
+                    <span>AWS</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="toggleAuth()">&times;</span>
+            <h3>Admin Access</h3>
+            <p>This is a demo portfolio. In production, this would connect to your admin dashboard.</p>
+            <div class="auth-form">
+                <input type="email" placeholder="Admin Email" value="admin@globalstore.com" readonly>
+                <input type="password" placeholder="Password" value="••••••••" readonly>
+                <button class="btn-primary" onclick="accessDashboard()">Access Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

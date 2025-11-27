@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - GlobalStore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>GlobalStore</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link active">Products</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="cart.html" class="nav-link cart-icon">
+                    Cart <span id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h1>Product Catalog</h1>
+                <p>500+ products from verified global suppliers</p>
+            </div>
+
+            <div class="filters">
+                <select id="categoryFilter">
+                    <option value="">All Categories</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="home">Home & Garden</option>
+                </select>
+                <select id="priceFilter">
+                    <option value="">Price Range</option>
+                    <option value="0-50">$0 - $50</option>
+                    <option value="50-100">$50 - $100</option>
+                    <option value="100-500">$100 - $500</option>
+                </select>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products loaded dynamically from JSON -->
+            </div>
+        </div>
+    </section>
+
+    <script src="products.json"></script>
+    <script src="script.js"></script>
+</body>
+</html>

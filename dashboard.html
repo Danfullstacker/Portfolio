@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - GlobalStore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>GlobalStore</h2>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="products.html" class="nav-link">Products</a>
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="cart.html" class="nav-link cart-icon">
+                    Cart <span id="cartCount">0</span>
+                </a>
+                <button class="login-btn" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <div class="dashboard-sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-item active" data-tab="overview">
+                    📊 Overview
+                </div>
+                <div class="menu-item" data-tab="orders">
+                    📦 Orders
+                </div>
+                <div class="menu-item" data-tab="products">
+                    🛍️ Products
+                </div>
+                <div class="menu-item" data-tab="analytics">
+                    📈 Analytics
+                </div>
+                <div class="menu-item" data-tab="suppliers">
+                    🌍 Suppliers
+                </div>
+                <div class="menu-item" data-tab="settings">
+                    ⚙️ Settings
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="dashboard-content">
+            <!-- Overview Tab -->
+            <div id="overview" class="tab-content active">
+                <div class="dashboard-header">
+                    <h1>Business Overview</h1>
+                    <p>Real-time performance metrics</p>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">$12,847</div>
+                        <div class="metric-label">Monthly Revenue</div>
+                        <div class="metric-change positive">+12%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">284</div>
+                        <div class="metric-label">Total Orders</div>
+                        <div class="metric-change positive">+8%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">3.2%</div>
+                        <div class="metric-label">Conversion Rate</div>
+                        <div class="metric-change positive">+0.4%</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">$45.25</div>
+                        <div class="metric-label">Average Order Value</div>
+                        <div class="metric-change negative">-2%</div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Revenue Trend</h3>
+                        <div class="chart-placeholder">
+                            <!-- In real app, this would be a chart -->
+                            <div class="chart-bars">
+                                <div class="bar" style="height: 40%"></div>
+                                <div class="bar" style="height: 60%"></div>
+                                <div class="bar" style="height: 80%"></div>
+                                <div class="bar" style="height: 65%"></div>
+                                <div class="bar" style="height: 90%"></div>
+                                <div class="bar" style="height: 75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Top Products</h3>
+                        <div class="top-products">
+                            <div class="product-rank">
+                                <span>1. Wireless Earbuds Pro</span>
+                                <span>84 sales</span>
+                            </div>
+                            <div class="product-rank">
+                                <span>2. Smart Fitness Watch</span>
+                                <span>67 sales</span>
+                            </div>
+                            <div class="product-rank">
+                                <span>3. Minimalist Backpack</span>
+                                <span>52 sales</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders" class="tab-content">
+                <div class="dashboard-header">
+                    <h1>Order Management</h1>
+                    <p>Process and track customer orders</p>
+                </div>
+
+                <div class="orders-table">
+                    <div class="table-header">
+                        <span>Order ID</span>
+                        <span>Customer</span>
+                        <span>Date</span>
+                        <span>Amount</span>
+                        <span>Status</span>
+                        <span>Action</span>
+                    </div>
+                    <div class="table-row">
+                        <span>#GS-2847</span>
+                        <span>john@example.com</span>
+                        <span>2024-01-15</span>
+                        <span>$149.99</span>
+                        <span class="status fulfilled">Fulfilled</span>
+                        <span><button class="btn-small">View</button></span>
+                    </div>
+                    <div class="table-row">
+                        <span>#GS-2846</span>
+                        <span>sarah@example.com</span>
+                        <span>2024-01-15</span>
+                        <span>$79.99</span>
+                        <span class="status pending">Pending</span>
+                        <span><button class="btn-small">Process</button></span>
+                    </div>
+                    <div class="table-row">
+                        <span>#GS-2845</span>
+                        <span>mike@example.com</span>
+                        <span>2024-01-14</span>
+                        <span>$195.98</span>
+                        <span class="status shipped">Shipped</span>
+                        <span><button class="btn-small">Track</button></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="products" class="tab-content">
+                <div class="dashboard-header">
+                    <h1>Product Management</h1>
+                    <p>Manage your product catalog</p>
+                    <button class="btn-primary" onclick="addProduct()">+ Add Product</button>
+                </div>
+
+                <div class="products-management">
+                    <div class="management-stats">
+                        <div class="stat-card">
+                            <h4>Total Products</h4>
+                            <div class="stat-value">24</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Low Stock</h4>
+                            <div class="stat-value">3</div>
+                        </div>
+                        <div class="stat-card">
+                            <h4>Out of Stock</h4>
+                            <div class="stat-value">1</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
